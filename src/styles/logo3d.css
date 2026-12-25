@@ -1,0 +1,38 @@
+/* ───── أيقونات البرامج ثلاثية الأبعاد ───── */
+.logo3d { position: relative; display: inline-block; flex-shrink: 0; width: var(--s); height: var(--s); perspective: 800px; line-height: 0; }
+.logo3d-halo { position: absolute; left: -12%; right: -12%; bottom: -24%; height: 42%; border-radius: 50%; pointer-events: none; opacity: 0.65;
+  background: radial-gradient(closest-side, var(--accent), transparent); }
+.logo3d-float, .logo3d-tilt { position: absolute; inset: 0; transform-style: preserve-3d; }
+.logo3d-float { animation: logo3d-float 5s ease-in-out var(--delay) infinite; }
+.logo3d-tilt { transform: rotateX(var(--rx, 7deg)) rotateY(var(--ry, -13deg)) scale(var(--zoom, 1)); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes logo3d-float {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(-4deg); }
+  50% { transform: translateY(-6%) rotateX(5deg) rotateY(7deg); }
+}
+
+/* سُمك الأيقونة: شرائح متراصة في العمق */
+.logo3d-slab, .logo3d-face { position: absolute; inset: 0; border-radius: 27%; }
+.logo3d-slab { background: linear-gradient(160deg, var(--rim), var(--edge) 35%, var(--edge) 70%, #07050a); transform: translateZ(calc(var(--s) * var(--z) * -0.022)); }
+.logo3d-back { box-shadow: 0 calc(var(--s) * 0.05) 0 #0b0706, 0 calc(var(--s) * 0.12) calc(var(--s) * 0.22) rgb(0 0 0 / 0.55), 0 0 calc(var(--s) * 0.3) -4px var(--accent); }
+.logo3d-face { overflow: hidden; background: var(--face); transform: translateZ(0.5px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rim) 65%, transparent), inset 0 calc(var(--s) * -0.05) calc(var(--s) * 0.1) color-mix(in srgb, var(--rim) 45%, transparent), inset 0 2px 1px rgb(255 255 255 / 0.4); }
+.logo3d-face svg { display: block; }
+
+/* لمعة الزجاج القطرية */
+.logo3d-shine { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.14) 33%, transparent 34%, transparent 68%, rgb(255 255 255 / 0.07) 100%); }
+.logo3d-shine::after { content: ""; position: absolute; left: 11%; top: 6%; width: 34%; height: 9%; border-radius: 50%; transform: rotate(-22deg);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.75), transparent); }
+
+.logo3d-badge { position: absolute; right: -10%; bottom: -8%; display: grid; place-items: center; width: max(15px, calc(var(--s) * 0.38)); height: max(13px, calc(var(--s) * 0.29));
+  border-radius: 99px; color: #2b1604; background: linear-gradient(#fef3c7, #fcd34d 45%, #d99a1e); border: 1px solid #fff3c4;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.5); transform: translateZ(calc(var(--s) * 0.14)); }
+.logo3d-badge svg { width: max(9px, calc(var(--s) * 0.19)); height: max(9px, calc(var(--s) * 0.19)); }
+
+.logo3d-spin { transform-origin: 50px 50px; animation: logo3d-spin 9s linear infinite; }
+.logo3d-spin-rev { animation-duration: 6s; animation-direction: reverse; }
+.logo3d-orbit { animation-duration: 16s; }
+@keyframes logo3d-spin { to { transform: rotate(360deg); } }
+
+/* إيقاف الحركة خلف التتر */
+.fx-paused .logo3d *, .fx-paused .studio-preview * { animation-play-state: paused !important; }
